@@ -17,9 +17,10 @@ function App() {
       window.reactApp = {};
     }
 
-    // BC -> React: Load items payload
-    window.reactApp.loadItems = (jsonData) => {
+    // BC -> React: Load items payload (Must match AL procedure name exactly)
+    window.loadItems = (jsonData) => {
       try {
+        console.log("RECEIVED PAYLOAD FROM AL:", jsonData);
         const items = typeof jsonData === 'string' ? JSON.parse(jsonData) : jsonData;
         console.log("React POS loaded items from BC:", items);
         setAvailableItems(items);
@@ -29,11 +30,12 @@ function App() {
     };
 
     // Optional: INIT function if you need to pass settings (like Customer No.)
-    window.reactApp.init = (settingsData) => {
+    window.init = (settingsData) => {
       try {
         const settings = typeof settingsData === 'string' ? JSON.parse(settingsData) : settingsData;
         if (settings.customerNo) {
           setCustomerNo(settings.customerNo);
+          console.log("React POS initialized with Customer No:", settings.customerNo);
         }
       } catch (error) {
         console.error("Failed to parse init settings from BC:", error);
